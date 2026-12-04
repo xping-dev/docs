@@ -3,7 +3,7 @@
 - name: CI setup
   href: ci/
 - name: Rules
-  href: rules/
+  href: reference/rules/
 - name: Reference
   href: reference/
 - name: Xping SDK (.NET)

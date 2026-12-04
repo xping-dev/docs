@@ -26,6 +26,22 @@ cp "$work/xping/docs/reference/"*.md "$root/reference/"
   done
 } > "$root/reference/toc.yml"
 
+# Rule pages: one per rule ID plus an index, in reference/rules/ as in xping-dev/xping, so the
+# links between generated pages work in both repos and the CLI's help URLs
+# (https://docs.xping.io/reference/rules/xp001.html) resolve.
+rm -rf "$root/reference/rules"
+mkdir -p "$root/reference/rules"
+cp "$work/xping/docs/reference/rules/"*.md "$root/reference/rules/"
+{
+  for page in "$root/reference/rules/index.md" "$root/reference/rules/"xp*.md; do
+    name="$(basename "$page")"
+    title="$(grep -m1 '^# ' "$page" | sed 's/^# //')"
+    [ "$name" = index.md ] && title="Overview"
+    echo "- name: \"${title:-$name}\""
+    echo "  href: $name"
+  done
+} > "$root/reference/rules/toc.yml"
+
 mkdir -p "$root/schema"
 cp "$work/xping/schema/"*.json "$root/schema/"
 
