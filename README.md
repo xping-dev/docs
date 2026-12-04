@@ -16,7 +16,8 @@ dotnet docfx docfx.json --serve                # http://localhost:8080
 | Content | Owner | How it gets here |
 |---|---|---|
 | Guides, CI setup, concepts | this repo | written here |
-| Exit codes, release verification, command reference, rule pages, `.xping.yml` reference | `xping-dev/xping` (`docs/reference/`) | `scripts/import-reference.sh <tag>`, never edited here |
+| Exit codes, release verification, command reference, `.xping.yml` reference | `xping-dev/xping` (`docs/reference/`) | `scripts/import-reference.sh <tag>`, never edited here |
+| Rule pages (`reference/rules/`, one per rule ID, linked by the CLI's help URLs) | `xping-dev/xping` (`docs/reference/rules/`) | same script, with their own `toc.yml` |
 | `session.schema.json`, `history.schema.json` | `xping-dev/xping` (`schema/`) | same script, published under `/schema/` |
 | SDK guides (`sdk/`) | moved from `xping-dev/sdk-dotnet@dc64c02` (`docs/`) | edited here from now on. The Cloud and 1.0.0-rc CLI parts carry notes until the SDK drops them. |
 
