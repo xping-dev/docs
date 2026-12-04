@@ -1,7 +1,11 @@
-/* Xping SDK Documentation Custom Styles */
+/* Xping docs custom styles */
 
-/* Target logo by ID (DocFX modern template) */
+/* Navbar logo (DocFX modern template). media/logo.svg is for light surfaces; the dark theme swaps in logo-dark.svg. */
 #logo {
     height: 32px !important;
     width: auto !important;
+}
+
+[data-bs-theme="dark"] #logo {
+    content: url("../media/logo-dark.svg");
 }
